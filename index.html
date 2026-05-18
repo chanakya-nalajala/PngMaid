@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PngMaid - Mermaid Diagram Editor</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module">
+      import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: "default",
+        securityLevel: "loose",
+      });
+      window.mermaid = mermaid;
+    </script>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Header -->
+      <header class="header">
+        <div class="header-content">
+          <h1>PngMaid</h1>
+          <p class="subtitle">Mermaid Diagram Editor & PNG Exporter</p>
+        </div>
+        <div class="header-actions">
+          <button id="themeToggle" class="btn btn-icon" title="Toggle Theme">
+            <span class="theme-icon"></span>
+          </button>
+          <button id="renderBtn" class="btn btn-primary">Render</button>
+          <button id="exportBtn" class="btn btn-success">Export PNG</button>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <div class="main-content">
+        <!-- Left Pane - Code Editor -->
+        <div class="pane pane-left">
+          <div class="pane-header">
+            <h3>Mermaid Code</h3>
+            <button id="clearBtn" class="btn btn-small">Clear</button>
+          </div>
+          <textarea id="codeEditor" class="code-editor" spellcheck="false">sequenceDiagram
+Alice->>John: Hello John, how are you?
+loop HealthCheck
+    John->>John: Fight against hypochondria
+end
+Note right of John: Rational thoughts!
+John-->>Alice: Great!
+John->>Bob: How about you?
+Bob-->>John: Jolly good!</textarea>
+        </div>
+
+        <!-- Resizer -->
+        <div class="resizer"></div>
+
+        <!-- Right Pane - Preview -->
+        <div class="pane pane-right">
+          <div class="pane-header">
+            <h3>Preview</h3>
+            <div class="zoom-controls">
+              <button id="zoomOut" class="btn btn-icon btn-zoom" title="Zoom Out (Ctrl/Cmd + -)">−</button>
+              <span id="zoomLevel" class="zoom-level">100%</span>
+              <button id="zoomIn" class="btn btn-icon btn-zoom" title="Zoom In (Ctrl/Cmd + +)">+</button>
+              <button id="zoomReset" class="btn btn-icon btn-zoom" title="Reset Zoom (Ctrl/Cmd + 0)">⟲</button>
+            </div>
+            <div class="status" id="status"></div>
+          </div>
+          <div class="preview-container" id="previewContainer">
+            <div id="preview" class="preview"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

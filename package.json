@@ -1,0 +1,19 @@
+{
+  "name": "pngmaid",
+  "version": "1.0.0",
+  "description": "A Mermaid diagram editor with PNG export functionality",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve .",
+    "dev": "npx serve ."
+  },
+  "keywords": [
+    "mermaid",
+    "diagram",
+    "png",
+    "export",
+    "editor"
+  ],
+  "author": "Chanakya Nalajala",
+  "license": "MIT"
+}
