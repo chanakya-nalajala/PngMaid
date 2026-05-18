@@ -58,16 +58,72 @@ Bob-->>John: Jolly good!</textarea>
         <div class="pane pane-right">
           <div class="pane-header">
             <h3>Preview</h3>
-            <div class="zoom-controls">
-              <button id="zoomOut" class="btn btn-icon btn-zoom" title="Zoom Out (Ctrl/Cmd + -)">−</button>
-              <span id="zoomLevel" class="zoom-level">100%</span>
-              <button id="zoomIn" class="btn btn-icon btn-zoom" title="Zoom In (Ctrl/Cmd + +)">+</button>
-              <button id="zoomReset" class="btn btn-icon btn-zoom" title="Reset Zoom (Ctrl/Cmd + 0)">⟲</button>
-            </div>
             <div class="status" id="status"></div>
           </div>
           <div class="preview-container" id="previewContainer">
             <div id="preview" class="preview"></div>
+
+            <!-- Floating Navigation Controls -->
+            <div class="nav-controls">
+
+              <!-- Navigation Grid -->
+              <div class="nav-grid">
+                <!-- Top Row -->
+                <button id="copyCode" class="nav-btn nav-action-btn" title="Copy Code to Clipboard">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                    <path d="M4 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2zm2-1a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H6zM2 5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-1h1v1a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1v1H2z"/>
+                  </svg>
+                </button>
+                <button id="panUp" class="nav-btn" title="Pan Up">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                    <path d="M8 3l5 5H3l5-5z"/>
+                  </svg>
+                </button>
+                <button id="zoomIn" class="nav-btn" title="Zoom In (Ctrl/Cmd + +)">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                    <circle cx="6" cy="6" r="4" stroke="currentColor" fill="none" stroke-width="1.5"/>
+                    <path d="M9 9l4 4M6 4v4M4 6h4" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                  </svg>
+                </button>
+
+                <!-- Middle Row -->
+                <button id="panLeft" class="nav-btn" title="Pan Left">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                    <path d="M3 8l5-5v10l-5-5z"/>
+                  </svg>
+                </button>
+                <button id="resetView" class="nav-btn" title="Reset View (Ctrl/Cmd + 0)">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                    <path d="M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z"></path>
+                  </svg>
+                </button>
+                <button id="panRight" class="nav-btn" title="Pan Right">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                    <path d="M13 8l-5 5V3l5 5z"/>
+                  </svg>
+                </button>
+
+                <!-- Bottom Row -->
+                <button id="toggleFullscreen" class="nav-btn nav-action-btn" title="Toggle Fullscreen">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                    <path d="M1.5 1a.5.5 0 0 0-.5.5v4a.5.5 0 0 1-1 0v-4A1.5 1.5 0 0 1 1.5 0h4a.5.5 0 0 1 0 1h-4zM10 .5a.5.5 0 0 1 .5-.5h4A1.5 1.5 0 0 1 16 1.5v4a.5.5 0 0 1-1 0v-4a.5.5 0 0 0-.5-.5h-4a.5.5 0 0 1-.5-.5zM.5 10a.5.5 0 0 1 .5.5v4a.5.5 0 0 0 .5.5h4a.5.5 0 0 1 0 1h-4A1.5 1.5 0 0 1 0 14.5v-4a.5.5 0 0 1 .5-.5zm15 0a.5.5 0 0 1 .5.5v4a1.5 1.5 0 0 1-1.5 1.5h-4a.5.5 0 0 1 0-1h4a.5.5 0 0 0 .5-.5v-4a.5.5 0 0 1 .5-.5z"/>
+                  </svg>
+                </button>
+                <button id="panDown" class="nav-btn" title="Pan Down">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                    <path d="M8 13l-5-5h10l-5 5z"/>
+                  </svg>
+                </button>
+                <button id="zoomOut" class="nav-btn" title="Zoom Out (Ctrl/Cmd + -)">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                    <circle cx="6" cy="6" r="4" stroke="currentColor" fill="none" stroke-width="1.5"/>
+                    <path d="M9 9l4 4M4 6h4" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="zoom-level-display" id="zoomLevel">100%</div>
+            </div>
           </div>
         </div>
       </div>

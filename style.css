@@ -183,6 +183,23 @@ body {
     min-width: 300px;
 }
 
+/* Fullscreen styles for preview pane */
+.pane-right:fullscreen,
+.pane-right:-webkit-full-screen,
+.pane-right:-moz-full-screen,
+.pane-right:-ms-fullscreen {
+    background: var(--bg-secondary);
+    display: flex;
+    flex-direction: column;
+}
+
+.pane-right:fullscreen .preview-container,
+.pane-right:-webkit-full-screen .preview-container,
+.pane-right:-moz-full-screen .preview-container,
+.pane-right:-ms-fullscreen .preview-container {
+    flex: 1;
+}
+
 .pane-header {
     padding: 0.875rem 1.25rem;
     background: var(--bg-secondary);
@@ -199,28 +216,6 @@ body {
     font-weight: 600;
     color: var(--text-primary);
     letter-spacing: -0.0125em;
-}
-
-/* Zoom Controls */
-.zoom-controls {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-}
-
-.btn-zoom {
-    padding: 0.375rem 0.625rem;
-    min-width: 32px;
-    font-size: 1rem;
-    font-weight: 600;
-}
-
-.zoom-level {
-    font-size: 0.8125rem;
-    font-weight: 500;
-    color: var(--text-secondary);
-    min-width: 45px;
-    text-align: center;
 }
 
 /* Code Editor */
@@ -265,18 +260,14 @@ body {
 /* Preview Container */
 .preview-container {
     flex: 1;
-    overflow: auto;
+    overflow: hidden;
     padding: 2rem;
     display: flex;
     justify-content: center;
     align-items: center;
     background: var(--bg-secondary);
     transition: var(--transition);
-    cursor: grab;
-}
-
-.preview-container:active {
-    cursor: grabbing;
+    position: relative;
 }
 
 .preview {
@@ -287,6 +278,7 @@ body {
     box-shadow: var(--shadow-md);
     transition: transform 0.2s ease;
     transform-origin: center center;
+    position: relative;
 }
 
 .preview svg {
@@ -296,6 +288,76 @@ body {
     text-rendering: optimizeLegibility;
     image-rendering: -webkit-optimize-contrast;
     image-rendering: crisp-edges;
+}
+
+/* Navigation Controls */
+.nav-controls {
+    position: absolute;
+    bottom: 2rem;
+    right: 2rem;
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    padding: 0.75rem;
+    z-index: 10;
+    transition: var(--transition);
+}
+
+.nav-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+}
+
+.nav-btn {
+    width: 40px;
+    height: 40px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--text-primary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    font-family: inherit;
+    padding: 0;
+}
+
+.nav-btn:hover {
+    background: var(--bg-tertiary);
+    border-color: var(--accent-primary);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+.nav-btn:active {
+    transform: translateY(0);
+    background: var(--bg-tertiary);
+}
+
+.nav-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.nav-btn:disabled:hover {
+    transform: none;
+    background: var(--bg-secondary);
+    border-color: var(--border-color);
+}
+
+.nav-btn svg {
+    pointer-events: none;
+}
+
+.zoom-level-display {
+    margin-top: 0.5rem;
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    letter-spacing: 0.05em;
 }
 
 /* Status Badge */

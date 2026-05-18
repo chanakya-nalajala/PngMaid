@@ -10,15 +10,24 @@ document.addEventListener('DOMContentLoaded', function() {
     const themeToggle = document.getElementById('themeToggle');
     const zoomInBtn = document.getElementById('zoomIn');
     const zoomOutBtn = document.getElementById('zoomOut');
-    const zoomResetBtn = document.getElementById('zoomReset');
+    const resetViewBtn = document.getElementById('resetView');
+    const panUpBtn = document.getElementById('panUp');
+    const panDownBtn = document.getElementById('panDown');
+    const panLeftBtn = document.getElementById('panLeft');
+    const panRightBtn = document.getElementById('panRight');
+    const copyCodeBtn = document.getElementById('copyCode');
+    const toggleFullscreenBtn = document.getElementById('toggleFullscreen');
     const zoomLevelDisplay = document.getElementById('zoomLevel');
     const status = document.getElementById('status');
     const resizer = document.querySelector('.resizer');
     const leftPane = document.querySelector('.pane-left');
 
-    // Zoom state
+    // Zoom and Pan state
     let zoomLevel = 1;
+    let panX = 0;
+    let panY = 0;
     const zoomStep = 0.1;
+    const panStep = 50;
     const minZoom = 0.25;
     const maxZoom = 4;
 
@@ -35,7 +44,13 @@ document.addEventListener('DOMContentLoaded', function() {
     themeToggle.addEventListener('click', toggleTheme);
     zoomInBtn.addEventListener('click', () => zoom(zoomStep));
     zoomOutBtn.addEventListener('click', () => zoom(-zoomStep));
-    zoomResetBtn.addEventListener('click', resetZoom);
+    resetViewBtn.addEventListener('click', resetView);
+    panUpBtn.addEventListener('click', () => pan(0, -panStep));
+    panDownBtn.addEventListener('click', () => pan(0, panStep));
+    panLeftBtn.addEventListener('click', () => pan(-panStep, 0));
+    panRightBtn.addEventListener('click', () => pan(panStep, 0));
+    copyCodeBtn.addEventListener('click', copyCodeToClipboard);
+    toggleFullscreenBtn.addEventListener('click', toggleFullscreen);
     codeEditor.addEventListener('input', debounce(renderDiagram, 1000));
 
     // Mouse wheel zoom
@@ -43,6 +58,12 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Keyboard shortcuts for zoom
     document.addEventListener('keydown', handleKeyboardZoom);
+
+    // Fullscreen change event
+    document.addEventListener('fullscreenchange', updateFullscreenButton);
+    document.addEventListener('webkitfullscreenchange', updateFullscreenButton);
+    document.addEventListener('mozfullscreenchange', updateFullscreenButton);
+    document.addEventListener('MSFullscreenChange', updateFullscreenButton);
 
     // Render Diagram Function
     async function renderDiagram() {
@@ -238,19 +259,27 @@ document.addEventListener('DOMContentLoaded', function() {
         document.body.style.cursor = 'default';
     });
 
-    // Zoom Management
+    // Zoom and Pan Management
     function zoom(delta) {
         zoomLevel = Math.max(minZoom, Math.min(maxZoom, zoomLevel + delta));
-        applyZoom();
+        applyTransform();
     }
 
-    function resetZoom() {
+    function pan(deltaX, deltaY) {
+        panX += deltaX;
+        panY += deltaY;
+        applyTransform();
+    }
+
+    function resetView() {
         zoomLevel = 1;
-        applyZoom();
+        panX = 0;
+        panY = 0;
+        applyTransform();
     }
 
-    function applyZoom() {
-        preview.style.transform = `scale(${zoomLevel})`;
+    function applyTransform() {
+        preview.style.transform = `translate(${panX}px, ${panY}px) scale(${zoomLevel})`;
         zoomLevelDisplay.textContent = `${Math.round(zoomLevel * 100)}%`;
 
         // Update button states
@@ -276,8 +305,94 @@ document.addEventListener('DOMContentLoaded', function() {
                 zoom(-zoomStep);
             } else if (e.key === '0') {
                 e.preventDefault();
-                resetZoom();
+                resetView();
             }
+        }
+    }
+
+    // Copy Code to Clipboard
+    async function copyCodeToClipboard() {
+        const code = codeEditor.value.trim();
+
+        if (!code) {
+            updateStatus('No code to copy', 'error');
+            setTimeout(() => updateStatus('', ''), 2000);
+            return;
+        }
+
+        try {
+            await navigator.clipboard.writeText(code);
+            updateStatus('Code copied to clipboard!', 'success');
+            setTimeout(() => updateStatus('', ''), 2000);
+
+            // Visual feedback on button
+            copyCodeBtn.style.background = 'var(--accent-secondary)';
+            copyCodeBtn.style.color = 'white';
+            setTimeout(() => {
+                copyCodeBtn.style.background = '';
+                copyCodeBtn.style.color = '';
+            }, 300);
+        } catch (error) {
+            console.error('Failed to copy:', error);
+            updateStatus('Failed to copy code', 'error');
+            setTimeout(() => updateStatus('', ''), 2000);
+        }
+    }
+
+    // Toggle Fullscreen for Preview Pane Only
+    function toggleFullscreen() {
+        const previewPane = document.querySelector('.preview-container');
+
+        if (!document.fullscreenElement &&
+            !document.webkitFullscreenElement &&
+            !document.mozFullScreenElement &&
+            !document.msFullscreenElement) {
+            // Enter fullscreen
+            if (previewPane.requestFullscreen) {
+                previewPane.requestFullscreen();
+            } else if (previewPane.webkitRequestFullscreen) {
+                previewPane.webkitRequestFullscreen();
+            } else if (previewPane.mozRequestFullScreen) {
+                previewPane.mozRequestFullScreen();
+            } else if (previewPane.msRequestFullscreen) {
+                previewPane.msRequestFullscreen();
+            }
+        } else {
+            // Exit fullscreen
+            if (document.exitFullscreen) {
+                document.exitFullscreen();
+            } else if (document.webkitExitFullscreen) {
+                document.webkitExitFullscreen();
+            } else if (document.mozCancelFullScreen) {
+                document.mozCancelFullScreen();
+            } else if (document.msExitFullscreen) {
+                document.msExitFullscreen();
+            }
+        }
+    }
+
+    // Update fullscreen button icon/state
+    function updateFullscreenButton() {
+        const isFullscreen = document.fullscreenElement ||
+                            document.webkitFullscreenElement ||
+                            document.mozFullScreenElement ||
+                            document.msFullscreenElement;
+
+        // Update button icon to show exit fullscreen when in fullscreen mode
+        if (isFullscreen) {
+            toggleFullscreenBtn.innerHTML = `
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                    <path d="M5.5 0a.5.5 0 0 1 .5.5v4A1.5 1.5 0 0 1 4.5 6h-4a.5.5 0 0 1 0-1h4a.5.5 0 0 0 .5-.5v-4a.5.5 0 0 1 .5-.5zm5 0a.5.5 0 0 1 .5.5v4a.5.5 0 0 0 .5.5h4a.5.5 0 0 1 0 1h-4A1.5 1.5 0 0 1 10 4.5v-4a.5.5 0 0 1 .5-.5zM0 10.5a.5.5 0 0 1 .5-.5h4A1.5 1.5 0 0 1 6 11.5v4a.5.5 0 0 1-1 0v-4a.5.5 0 0 0-.5-.5h-4a.5.5 0 0 1-.5-.5zm10 1a1.5 1.5 0 0 1 1.5-1.5h4a.5.5 0 0 1 0 1h-4a.5.5 0 0 0-.5.5v4a.5.5 0 0 1-1 0v-4z"/>
+                </svg>
+            `;
+            toggleFullscreenBtn.title = 'Exit Fullscreen';
+        } else {
+            toggleFullscreenBtn.innerHTML = `
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                    <path d="M1.5 1a.5.5 0 0 0-.5.5v4a.5.5 0 0 1-1 0v-4A1.5 1.5 0 0 1 1.5 0h4a.5.5 0 0 1 0 1h-4zM10 .5a.5.5 0 0 1 .5-.5h4A1.5 1.5 0 0 1 16 1.5v4a.5.5 0 0 1-1 0v-4a.5.5 0 0 0-.5-.5h-4a.5.5 0 0 1-.5-.5zM.5 10a.5.5 0 0 1 .5.5v4a.5.5 0 0 0 .5.5h4a.5.5 0 0 1 0 1h-4A1.5 1.5 0 0 1 0 14.5v-4a.5.5 0 0 1 .5-.5zm15 0a.5.5 0 0 1 .5.5v4a1.5 1.5 0 0 1-1.5 1.5h-4a.5.5 0 0 1 0-1h4a.5.5 0 0 0 .5-.5v-4a.5.5 0 0 1 .5-.5z"/>
+                </svg>
+            `;
+            toggleFullscreenBtn.title = 'Toggle Fullscreen';
         }
     }
 
